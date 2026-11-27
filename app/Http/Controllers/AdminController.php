@@ -479,6 +479,9 @@ class AdminController extends Controller
             $allColors = [];
             $allSizes = [];
             $allImages = [];
+            if (!empty($validated['image'])) {
+                $allImages[] = $validated['image'];
+            }
             $variantImages = $request->file('variant_images', []);
 
             $totalStock = 0;
@@ -632,7 +635,8 @@ class AdminController extends Controller
             $validated['discount'] = null;
         }
 
-        if ($request->hasFile('image')) {
+        $newMainImageUploaded = $request->hasFile('image');
+        if ($newMainImageUploaded) {
             $path = $request->file('image')->store('products', 'public');
             $validated['image'] = '/storage/' . $path;
         } else {
@@ -658,13 +662,23 @@ class AdminController extends Controller
             $allColors = [];
             $allSizes = [];
             $allImages = [];
+            if (!empty($validated['image'])) {
+                $allImages[] = $validated['image'];
+            }
             $variantImages = $request->file('variant_images', []);
 
             $totalStock = 0;
+            $newMainImageUploaded = $request->hasFile('image');
             foreach ($rawVariants as $index => $var) {
                 $color = trim($var['color'] ?? '');
                 
-                $image = trim($var['existing_image'] ?? ($var['image'] ?? ($validated['image'] ?? $product->image)));
+                $existingImg = trim($var['existing_image'] ?? ($var['image'] ?? ''));
+                if ($newMainImageUploaded && ($existingImg === $product->image || empty($existingImg))) {
+                    $image = $validated['image'];
+                } else {
+                    $image = $existingImg ?: ($validated['image'] ?? $product->image);
+                }
+
                 if (isset($variantImages[$index])) {
                     $path = $variantImages[$index]->store('products/variants', 'public');
                     $image = '/storage/' . $path;

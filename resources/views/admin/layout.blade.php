@@ -367,6 +367,30 @@
                     </div>
                 @endif
 
+                @if($errors->any())
+                    <div 
+                        x-data="{ show: true }" 
+                        x-show="show" 
+                        class="mb-6 bg-rose-50 border border-rose-200 rounded-2xl p-3.5 sm:p-4 text-slate-800"
+                    >
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-xl bg-rose-600 text-white flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                                </svg>
+                            </div>
+                            <div class="text-xs sm:text-sm">
+                                <span class="font-bold text-rose-950 block mb-1">Terjadi Kesalahan Validasi:</span>
+                                <ul class="list-disc list-inside space-y-0.5 text-rose-900/90 font-medium">
+                                    @foreach($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                @endif
+
                 @yield('content')
             </main>
 
