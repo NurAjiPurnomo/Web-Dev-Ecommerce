@@ -441,8 +441,8 @@ class AdminController extends Controller
             'original_price' => 'nullable|numeric|min:0',
             'stock'          => 'required|integer|min:0',
             'weight'         => 'nullable|integer|min:1',
-            'image'          => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
-            'size_guide_image'=> 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'image'          => 'nullable|image|mimes:jpeg,png,jpg,webp|max:10240',
+            'size_guide_image'=> 'nullable|image|mimes:jpeg,png,jpg,webp|max:10240',
             'description'    => 'nullable|string',
         ]);
 
@@ -619,8 +619,8 @@ class AdminController extends Controller
             'original_price' => 'nullable|numeric|min:0',
             'stock'          => 'required|integer|min:0',
             'weight'         => 'nullable|integer|min:1',
-            'image'          => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
-            'size_guide_image'=> 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'image'          => 'nullable|image|mimes:jpeg,png,jpg,webp|max:10240',
+            'size_guide_image'=> 'nullable|image|mimes:jpeg,png,jpg,webp|max:10240',
             'description'    => 'nullable|string',
             'status'         => 'required|string',
         ]);
