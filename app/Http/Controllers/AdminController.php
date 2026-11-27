@@ -896,7 +896,7 @@ class AdminController extends Controller
 
         $validated = $request->validate([
             'name' => 'required|string|max:100|unique:categories,name',
-            'icon' => 'nullable|image|mimes:jpeg,png,jpg,webp,svg|max:2048',
+            'icon' => 'nullable|image|mimes:jpeg,png,jpg,webp,svg|max:10240',
         ]);
 
         $validated['slug'] = \Illuminate\Support\Str::slug($validated['name']);
@@ -966,7 +966,7 @@ class AdminController extends Controller
 
         $validated = $request->validate([
             'name' => 'required|string|max:100|unique:categories,name,' . $id,
-            'icon' => 'nullable|image|mimes:jpeg,png,jpg,webp,svg|max:2048',
+            'icon' => 'nullable|image|mimes:jpeg,png,jpg,webp,svg|max:10240',
         ]);
 
         $oldName = $category->name;
@@ -2206,7 +2206,7 @@ class AdminController extends Controller
             'template'       => 'nullable|string|max:50',
             'show_in_navbar' => 'nullable',
             'footer_column'  => 'nullable|string|max:100',
-            'banner_image'   => 'nullable|image|max:2048',
+            'banner_image'   => 'nullable|image|max:10240',
         ]);
 
         if ($request->hasFile('banner_image')) {
@@ -2240,7 +2240,7 @@ class AdminController extends Controller
             'template'       => 'nullable|string|max:50',
             'show_in_navbar' => 'nullable',
             'footer_column'  => 'nullable|string|max:100',
-            'banner_image'   => 'nullable|image|max:2048',
+            'banner_image'   => 'nullable|image|max:10240',
         ]);
 
         if ($request->hasFile('banner_image')) {
@@ -2298,7 +2298,7 @@ class AdminController extends Controller
             'title'     => 'required|string|max:255',
             'summary'   => 'nullable|string|max:1000',
             'content'   => 'required|string',
-            'thumbnail' => 'nullable|image|max:2048',
+            'thumbnail' => 'nullable|image|max:10240',
             'status'    => 'required|in:draft,published',
         ]);
 
@@ -2322,7 +2322,7 @@ class AdminController extends Controller
             'title'     => 'required|string|max:255',
             'summary'   => 'nullable|string|max:1000',
             'content'   => 'required|string',
-            'thumbnail' => 'nullable|image|max:2048',
+            'thumbnail' => 'nullable|image|max:10240',
             'status'    => 'required|in:draft,published',
         ]);
 
