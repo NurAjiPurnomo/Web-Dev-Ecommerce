@@ -443,6 +443,7 @@ class AdminController extends Controller
             'weight'         => 'nullable|integer|min:1',
             'image'          => 'nullable|image|mimes:jpeg,png,jpg,webp|max:10240',
             'size_guide_image'=> 'nullable|image|mimes:jpeg,png,jpg,webp|max:10240',
+            'variant_images.*'=> 'nullable|image|mimes:jpeg,png,jpg,webp|max:10240',
             'description'    => 'nullable|string',
         ]);
 
@@ -489,7 +490,7 @@ class AdminController extends Controller
                 $color = trim($var['color'] ?? '');
                 
                 $image = trim($var['existing_image'] ?? ($var['image'] ?? ($validated['image'] ?? '')));
-                if (isset($variantImages[$index])) {
+                if (isset($variantImages[$index]) && $variantImages[$index]->isValid()) {
                     $path = $variantImages[$index]->store('products/variants', 'public');
                     $image = '/storage/' . $path;
                 }
@@ -621,6 +622,7 @@ class AdminController extends Controller
             'weight'         => 'nullable|integer|min:1',
             'image'          => 'nullable|image|mimes:jpeg,png,jpg,webp|max:10240',
             'size_guide_image'=> 'nullable|image|mimes:jpeg,png,jpg,webp|max:10240',
+            'variant_images.*'=> 'nullable|image|mimes:jpeg,png,jpg,webp|max:10240',
             'description'    => 'nullable|string',
             'status'         => 'required|string',
         ]);
@@ -679,7 +681,7 @@ class AdminController extends Controller
                     $image = $existingImg ?: ($validated['image'] ?? $product->image);
                 }
 
-                if (isset($variantImages[$index])) {
+                if (isset($variantImages[$index]) && $variantImages[$index]->isValid()) {
                     $path = $variantImages[$index]->store('products/variants', 'public');
                     $image = '/storage/' . $path;
                 }
