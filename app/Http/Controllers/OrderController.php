@@ -502,7 +502,7 @@ class OrderController extends Controller
             'order_id'   => 'required|string',
             'rating'     => 'required|integer|min:1|max:5',
             'comment'    => 'nullable|string|max:1000',
-            'image'      => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048', // 2MB Max
+            'image'      => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:10240', // 10MB Max
         ]);
 
         $imagePath = null;

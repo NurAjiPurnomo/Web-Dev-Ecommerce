@@ -2035,16 +2035,18 @@ function orderManagerApp() {
                     'X-CSRF-TOKEN': csrfToken
                 },
                 body: formData
-            }).then(res => res.json()).then(data => {
+            }).then(async res => {
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || data.status === 'error') {
+                    const errMsg = data.message || (data.errors ? Object.values(data.errors).flat().join('\n') : 'Gagal mengirim ulasan.');
+                    throw new Error(errMsg);
+                }
                 targetItem.is_reviewed = true;
                 targetItem.user_rating = this.selectedRating;
                 this.showReviewModal = false;
                 alert('✓ Ulasan untuk "' + targetItem.name + '" berhasil dikirim!');
             }).catch(err => {
-                targetItem.is_reviewed = true;
-                targetItem.user_rating = this.selectedRating;
-                this.showReviewModal = false;
-                alert('✓ Ulasan untuk "' + targetItem.name + '" berhasil dikirim!');
+                alert('⚠️ ' + (err.message || 'Gagal mengirim ulasan. Silakan coba lagi.'));
             });
         },
 
